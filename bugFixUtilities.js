@@ -34,3 +34,14 @@ export const formatINR = (amount) =>
     style: "currency",
     currency: "INR",
   }).format(Number(amount) || 0);
+
+
+/** Parse JSON safely, returning a fallback for empty or invalid input. */
+export function safeParseJson(text, fallback = null) {
+  if (typeof text !== "string" || text.trim() === "") return fallback;
+  try {
+    return JSON.parse(text);
+  } catch {
+    return fallback;
+  }
+}
